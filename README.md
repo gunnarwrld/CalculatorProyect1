@@ -1,42 +1,39 @@
 # Gunnar's Calculator
 
-A calculator web app in plain HTML, CSS and JavaScript, with keyboard support and input validation.
+A browser calculator in HTML, CSS and JavaScript. It evaluates the expression on the display with the four arithmetic operators, parentheses and decimals. It is a first learning project, not a scientific calculator. Parts follow the tutorials listed under References.
 
-> **Status:** my first learning project (September 2025), finished and not maintained. Parts follow tutorials and examples listed under References.
+## Highlights
 
-## Features
+- **Buttons and keyboard.** Digits, `+`, `-`, `*`, `/`, `.`, `(`, `)` go through `appendToDisplay`. Enter or `=` calls `calculate`. Escape clears. Backspace deletes the last character.
+- **Display symbols.** The divide and multiply buttons insert `/` and `*`. The labels show ÷ and ×.
+- **Simple input guards.** A leading operator other than minus is ignored. A second operator replaces the previous one, except minus. A number segment may contain only one `.`.
+- **Errors stay on the display.** `calculate` wraps evaluation in `try/catch` and writes `Error` if evaluation throws.
+- **Read-only field.** The display input is `readonly`. Direct typing into it is blocked on `keydown`.
 
-- **Arithmetic:** addition, subtraction, multiplication and division.
-- **Input:** parentheses, decimal numbers and math symbols (×, ÷).
-- **Keyboard support:** numbers, operators, parentheses, Enter (=), Escape (clear) and Backspace.
-- **Input validation:** blocks double operators and multiple decimals in one number.
-- **Error handling:** shows an error for invalid expressions instead of crashing.
-- **Responsive layout:** CSS Grid and Flexbox for mobile and desktop.
-- **Read-only display:** input only through the buttons or validated keys.
+## Architecture
 
-## Project structure
+`index.html` holds the display and the button grid. `styles.css` lays the page out with Flexbox and the keys with CSS Grid. `index.js` owns the display string, the input guards, keyboard handling and evaluation. There is no second process and no stored history.
 
-- **index.html:** calculator layout with buttons and the display.
-- **styles.css:** glass-style design with shadows, gradients and hover effects.
-- **index.js:** calculator logic, input validation, keyboard support and error handling.
+## Quick start
 
-## Run it
+No build step and no dependencies.
 
 1. Clone or download the repository.
-2. Open `index.html` in any modern browser.
+2. Open `index.html` in a browser.
 
-No build step or dependencies.
+| Key | Action |
+| --- | --- |
+| `0`-`9`, `+`, `-`, `*`, `/`, `.`, `(`, `)` | Append through `appendToDisplay` |
+| `Enter` or `=` | Evaluate |
+| `Escape` | Clear the display |
+| `Backspace` | Delete the last character |
 
-## Ideas not implemented
+## Limits
 
-- Calculation history.
-- Scientific functions (sin, cos, sqrt).
-- Light and dark themes.
-- Better screen reader support with ARIA roles.
-
-## Author
-
-Gunnar Arias, with help from the tutorials below.
+- First learning project (September 2025), finished and not maintained.
+- Evaluation uses `Function('"use strict"; return (' + expr + ')')`. That is JavaScript evaluation of the display string, not a parser.
+- No history, memory, percent, or scientific functions.
+- No automated tests.
 
 ## References
 
@@ -50,3 +47,7 @@ Gunnar Arias, with help from the tutorials below.
 8. [Calculator using JavaScript (Frontend Mentor)](https://www.frontendmentor.io/solutions/calculator-using-javascript-VQIji0aH3)
 9. [README or I'll devour you (dev.to)](https://dev.to/pachicodes/readme-or-ill-devour-you-how-to-write-a-good-readme-592n)
 10. [freeCodeCamp's JavaScript calculator in Elm (Elm Discourse)](https://discourse.elm-lang.org/t/freecodecamps-javascript-calculator-project-built-in-elm/3975)
+
+## License
+
+No licence file yet.
