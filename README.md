@@ -1,52 +1,40 @@
 # Gunnar's Calculator
 
-A calculator web app in plain HTML, CSS and JavaScript, with keyboard support and input validation.
+A browser calculator in HTML, CSS and JavaScript. It evaluates the expression on the display with the four arithmetic operators, parentheses and decimals. It is a first learning project, not a scientific calculator.
 
-> **Status:** my first learning project (September 2025), finished and not maintained. Parts follow tutorials and examples listed under References.
+## Highlights
 
-## Features
+- **Buttons and keyboard.** Digits, `+`, `-`, `*`, `/`, `.`, `(`, `)` go through `appendToDisplay`. Enter or `=` calls `calculate`. Escape clears. Backspace deletes the last character.
+- **Display symbols.** The divide and multiply buttons insert `/` and `*`. The labels show ÷ and ×.
+- **Simple input guards.** A leading operator other than minus is ignored. A second operator replaces the previous one, except minus. A number segment may contain only one `.`.
+- **Errors stay on the display.** `calculate` wraps evaluation in `try/catch` and writes `Error` if evaluation throws.
+- **Read-only field.** The display input is `readonly`. Direct typing into it is blocked on `keydown`.
 
-- **Arithmetic:** addition, subtraction, multiplication and division.
-- **Input:** parentheses, decimal numbers and math symbols (×, ÷).
-- **Keyboard support:** numbers, operators, parentheses, Enter (=), Escape (clear) and Backspace.
-- **Input validation:** blocks double operators and multiple decimals in one number.
-- **Error handling:** shows an error for invalid expressions instead of crashing.
-- **Responsive layout:** CSS Grid and Flexbox for mobile and desktop.
-- **Read-only display:** input only through the buttons or validated keys.
+## Architecture
 
-## Project structure
+`index.html` holds the display and the button grid. `styles.css` lays the page out with Flexbox and the keys with CSS Grid. `index.js` owns the display string, the input guards, keyboard handling and evaluation. There is no second process and no stored history.
 
-- **index.html:** calculator layout with buttons and the display.
-- **styles.css:** glass-style design with shadows, gradients and hover effects.
-- **index.js:** calculator logic, input validation, keyboard support and error handling.
+## Quick start
 
-## Run it
+No build step and no dependencies.
 
 1. Clone or download the repository.
-2. Open `index.html` in any modern browser.
+2. Open `index.html` in a browser.
 
-No build step or dependencies.
+| Key | Action |
+| --- | --- |
+| `0`-`9`, `+`, `-`, `*`, `/`, `.`, `(`, `)` | Append through `appendToDisplay` |
+| `Enter` or `=` | Evaluate |
+| `Escape` | Clear the display |
+| `Backspace` | Delete the last character |
 
-## Ideas not implemented
+## Limits
 
-- Calculation history.
-- Scientific functions (sin, cos, sqrt).
-- Light and dark themes.
-- Better screen reader support with ARIA roles.
+- First learning project (September 2025), finished and not maintained, as stated in the previous README. That README also lists tutorial references.
+- Evaluation uses `Function('"use strict"; return (' + expr + ')')`. That is JavaScript evaluation of the display string, not a parser.
+- No history, memory, percent, or scientific functions.
+- No automated tests.
 
-## Author
+## License
 
-Gunnar Arias, with help from the tutorials below.
-
-## References
-
-1. [hegdepavankumar/Calculator-using-javascript](https://github.com/hegdepavankumar/Calculator-using-javascript)
-2. [freeCodeCamp's JavaScript calculator built in Elm (dev.to)](https://dev.to/dwayne/freecodecamp-s-javascript-calculator-project-built-in-elm-6c6)
-3. [JS calculator, my first project (r/learnjavascript)](https://www.reddit.com/r/learnjavascript/comments/hht8du/js_calculator_my_first_project_any/)
-4. [How to build a calculator using JavaScript (Plain English)](https://plainenglish.io/blog/how-to-build-a-calculator-using-javascript)
-5. [Building a simple calculator using React TypeScript (Stackademic)](https://blog.stackademic.com/building-a-simple-calculator-using-react-typescript-188b3a393b23)
-6. [JavaScript calculator project with testable user stories (freeCodeCamp forum)](https://forum.freecodecamp.org/t/javascript-calculator-project-with-testable-user-stories-guinea-pigs-needed/58941)
-7. [StackBlitz example](https://stackblitz.com/edit/js-m5cnjg)
-8. [Calculator using JavaScript (Frontend Mentor)](https://www.frontendmentor.io/solutions/calculator-using-javascript-VQIji0aH3)
-9. [README or I'll devour you (dev.to)](https://dev.to/pachicodes/readme-or-ill-devour-you-how-to-write-a-good-readme-592n)
-10. [freeCodeCamp's JavaScript calculator in Elm (Elm Discourse)](https://discourse.elm-lang.org/t/freecodecamps-javascript-calculator-project-built-in-elm/3975)
+No licence file yet.
